@@ -28,8 +28,9 @@ export function normalizePath(pathInput: string | PathArray): NormalArray {
     if (segment[0] === 'M') {
       params.x = +segment[1];
       params.y = +segment[2];
-    }
-    if (segment[0] === 'Z') {
+      params.x1 = params.x;
+      params.y1 = params.y;
+    } else if (segment[0] === 'Z') {
       // Z has no coordinates: it moves the current point back to the start of the subpath,
       // which is where a following command without its own M starts
       params.x1 = params.x;
