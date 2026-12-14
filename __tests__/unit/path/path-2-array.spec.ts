@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { path2Array, PathArray } from '../../../src';
 
 describe('string to path', () => {

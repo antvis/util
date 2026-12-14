@@ -31,7 +31,6 @@
     "prefer-const": "warn"
   },
   "env": {
-    "node": true,
-    "jest": true
+    "node": true
   }
 }

@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { CurveArray, reverseCurve } from '../../../src';
 
 describe('reverse curve', () => {

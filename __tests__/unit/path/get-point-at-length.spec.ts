@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { getPointAtLength, PathArray } from '../../../src';
 import { parsePathString } from '../../../src/path/parser/parse-path-string';
 

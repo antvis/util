@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { createDOM, modifyCSS } from '../../../src';
 
 describe('dom', function () {

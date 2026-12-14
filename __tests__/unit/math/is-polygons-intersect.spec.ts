@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { isPolygonsIntersect } from '../../../src/math';
 
 describe('is polygons intersect', () => {
@@ -51,5 +52,35 @@ describe('is polygons intersect', () => {
     ];
     expect(isPolygonsIntersect(points, points1)).toEqual(true);
     expect(isPolygonsIntersect(points1, points)).toEqual(true);
+  });
+
+  it('detects crossing edges even when every vertex is outside the other polygon', () => {
+    const horizontal = [
+      [-3, -1],
+      [3, -1],
+      [3, 1],
+      [-3, 1],
+    ];
+    const vertical = [
+      [-1, -3],
+      [1, -3],
+      [1, 3],
+      [-1, 3],
+    ];
+
+    expect(isPolygonsIntersect(horizontal, vertical)).toBe(true);
+    expect(isPolygonsIntersect(vertical, horizontal)).toBe(true);
+  });
+
+  it('rejects disjoint bounding boxes in either argument order', () => {
+    const far = [
+      [30, 30],
+      [40, 30],
+      [40, 40],
+      [30, 40],
+    ];
+
+    expect(isPolygonsIntersect(points, far)).toBe(false);
+    expect(isPolygonsIntersect(far, points)).toBe(false);
   });
 });

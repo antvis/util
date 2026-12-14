@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { getTotalLength, PathArray } from '../../../src';
 import { parsePathString } from '../../../src/path/parser/parse-path-string';
 import { getCirclePath } from './util';
