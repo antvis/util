@@ -1,0 +1,23 @@
+.github/workflows/publish.yml
+  s_42573a223b95cd::t_e79f2ccfc17946 4-10,13-16,20,26-27
+  s_42573a223b95cd::t_a4fc8d8714918c 1-3,11-12,17-19,21-25,28-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebc4bf63bd6f10e7784e532797d9e441c5933241",
+  "prompts": {},
+  "sessions": {
+    "s_42573a223b95cd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27331-4ec6-7a83-8fde-88e64e2e7846",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e79f2ccfc17946": 4
+  }
+}
