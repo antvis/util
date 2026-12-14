@@ -1,0 +1,136 @@
+__tests__/unit/dom/index.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/collections.spec.ts
+  s_0bdcef704e9ebb::t_12b02ab6b039b4 45-49,66-73,104-112,221-226
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1-42,57-59,82-101,213
+  s_0bdcef704e9ebb::t_258413c4326d2b 43-44,50-56,60-65,74-81,102-103,113-212,214-220,227-231
+__tests__/unit/path/path-measurement.spec.ts
+  s_0bdcef704e9ebb::t_12b02ab6b039b4 2-130
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/objects.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1,150
+  s_0bdcef704e9ebb::t_12b02ab6b039b4 2-149,151-214
+.github/workflows/build.yml
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 5-7,13,15-18,22-23,27-30
+  s_0bdcef704e9ebb::t_41c218f4bff596 24-26
+__tests__/unit/lodash/is-integer.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-nil.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/get-point-at-length.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/path-2-string.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/path-2-array.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-even.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/deep-mix.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-odd.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/matrix/index.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+  s_0bdcef704e9ebb::t_4054cdf0e9efb4 3,26-40,45-51
+__tests__/unit/lodash/format-and-types.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+  s_0bdcef704e9ebb::t_70431f4b27bda9 2-176
+__tests__/unit/math/is-point-in-polygon.spec.ts
+  s_0bdcef704e9ebb::t_12b02ab6b039b4 6-15
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+  s_0bdcef704e9ebb::t_eb63e3b9a74ee7 5,16-18
+__tests__/unit/lodash/is-null.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/mix.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/equalize-segments.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/get-path-bbox.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+README.md
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 8
+__tests__/unit/lodash/memoize.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1,6,11,15,20,24,29,33
+__tests__/unit/math/is-polygons-intersect.spec.ts
+  s_0bdcef704e9ebb::t_12b02ab6b039b4 58-81
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+  s_0bdcef704e9ebb::t_304b3ed12441af 56-57,82-85
+vitest.config.mts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1-14
+__tests__/unit/color/index.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1-2,17
+  s_0bdcef704e9ebb::t_9dae0e0ed09627 56-65
+__tests__/unit/lodash/is-finite.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-string.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/function-lifecycle.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1,20,47-48,62-63,69-70,74-75,79,84,86,88,90,94,100,107,114,116,121-122,132,137,143,150,155,160,162,169,172,182-183,187,202
+  s_0bdcef704e9ebb::t_12b02ab6b039b4 191-196
+  s_0bdcef704e9ebb::t_1f59963b522fde 2-19,21-46,49-61,64-68,71-73,76-78,80-83,85,87,89,91-93,95-99,101-106,108-113,115,117-120,123-131,133-136,138-142,145-149,151-154,156-159,161,163-168,170-171,173-181,184-186,188-190,197-201,203-211
+  s_0bdcef704e9ebb::t_6b2b3ee2edd13f 144
+__tests__/unit/lodash/is-array.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-number-equal.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/get-total-length.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/is-point-in-stroke.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/path-2-curve.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+package.json
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 22,46,58-59
+__tests__/index.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-element.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/max.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/reverse-curve.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-decimal.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-negative.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-date.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/path-2-absolute.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/path-syntax.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1-82
+__tests__/unit/dom/animation-frame.spec.ts
+  s_0bdcef704e9ebb::t_a8468a5e5aaac3 2-26,28-34,38-49,53-56,58,60-63
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1,27,35-37,50-52,57,59
+__tests__/unit/lodash/is-function.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/path/normalize-path.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+__tests__/unit/lodash/is-number.spec.ts
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 1
+.eslintrc
+  s_0bdcef704e9ebb::t_0c26d3405e8e84 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5c7fc5035750edfd2d11342bc606647cc25a72b0",
+  "prompts": {},
+  "sessions": {
+    "s_0bdcef704e9ebb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27334-51e6-7573-9945-56c76d08be7f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0c26d3405e8e84": 9,
+    "t_12b02ab6b039b4": 6,
+    "t_1f59963b522fde": 6,
+    "t_41c218f4bff596": 10,
+    "t_a8468a5e5aaac3": 6
+  }
+}
