@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import type { PathArray } from '../../../src';
 import { getDrawDirection } from '../../../src/path/util/get-draw-direction';
 import { equalizeSegments } from '../../../src/path/util/equalize-segments';

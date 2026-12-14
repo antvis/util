@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { isNegative } from '../../../src/lodash';
 
 describe('isNegative', () => {

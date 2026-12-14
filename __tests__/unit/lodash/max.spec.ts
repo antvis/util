@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { max } from '../../../src/lodash';
 
 describe('max', () => {

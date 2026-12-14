@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { isElement } from '../../../src/lodash';
 
 describe('isElement', () => {

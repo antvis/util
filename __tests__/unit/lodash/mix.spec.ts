@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import mix from '../../../src/lodash/mix';
 
 describe('mix', () => {

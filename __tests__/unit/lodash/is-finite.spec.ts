@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { isFinite } from '../../../src/lodash';
 
 describe('isFinite', () => {

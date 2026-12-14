@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { normalizePath, path2Curve } from '../../../src';
 
 describe('test normalize path', () => {

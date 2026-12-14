@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { path2Curve, PathArray } from '../../../src';
 import { getCirclePath } from './util';
 

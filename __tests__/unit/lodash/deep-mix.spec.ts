@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import deepMix from '../../../src/lodash/deep-mix';
 
 describe('deepMix', () => {

@@ -1,6 +1,21 @@
+import { describe, expect, it } from 'vitest';
 import { isPointInPolygon } from '../../../src/math';
 
 describe('point in polygon', () => {
+  it('requires at least three vertices even if the point lies on the supplied segment', () => {
+    expect(
+      isPointInPolygon(
+        [
+          [0, 0],
+          [4, 0],
+        ],
+        2,
+        0,
+      ),
+    ).toBe(false);
+    expect(isPointInPolygon([], 0, 0)).toBe(false);
+  });
+
   it('in polygon', () => {
     const points = [
       [0, 0],

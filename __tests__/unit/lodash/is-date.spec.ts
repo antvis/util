@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { isDate } from '../../../src/lodash';
 
 describe('isDate', () => {
