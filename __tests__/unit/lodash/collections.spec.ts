@@ -115,6 +115,57 @@ describe('collection iteration', () => {
   });
 });
 
+describe('getRange numeric domains', () => {
+  it('returns the domain of the documented multi-series dataset', () => {
+    const data: number[][] = [
+      [1.1, 2.2, 3.3],
+      [2.5, 4.5],
+      [0.5, 5.5],
+    ];
+
+    expect(getRange(data)).toEqual({ min: 0.5, max: 5.5 });
+    expect(data).toEqual([
+      [1.1, 2.2, 3.3],
+      [2.5, 4.5],
+      [0.5, 5.5],
+    ]);
+  });
+
+  it('keeps negative and positive endpoints when every row has multiple values', () => {
+    expect(
+      getRange([
+        [-4, -2],
+        [3, 7],
+      ]),
+    ).toEqual({ min: -4, max: 7 });
+  });
+
+  it('ignores a NaN-only row without dropping another row with multiple values', () => {
+    expect(getRange([[NaN], [2, 3]])).toEqual({ min: 2, max: 3 });
+  });
+
+  it('ignores NaN inside a row when a singleton row is also present', () => {
+    expect(getRange([[8], [NaN, -4, 7]])).toEqual({ min: -4, max: 8 });
+  });
+
+  it('returns the empty numeric domain when every row is empty', () => {
+    expect(getRange([[], []])).toEqual({ min: 0, max: 0 });
+  });
+
+  it('preserves the empty and NaN-only flat numeric domains', () => {
+    expect(getRange([])).toEqual({ min: 0, max: 0 });
+    expect(getRange([NaN, NaN])).toEqual({ min: 0, max: 0 });
+  });
+
+  it('handles flat numeric arrays beyond the argument-spreading limit', () => {
+    const values = Array<number>(150_001).fill(1);
+    values[0] = -2;
+    values[values.length - 1] = 5;
+
+    expect(getRange(values)).toEqual({ min: -2, max: 5 });
+  });
+});
+
 describe('collection selection and ordering', () => {
   const rows = [
     { id: 'first', category: 'a', score: 2 },
