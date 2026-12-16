@@ -280,3 +280,28 @@ describe('collection construction and mutation', () => {
     expect(pullAt({} as never, [0])).toEqual([]);
   });
 });
+
+describe('getRange one-dimensional compatibility', () => {
+  it('finds the endpoints of an unsorted flat numeric array', () => {
+    const values = [8, 1, 4, 2];
+
+    expect(getRange(values)).toEqual({ min: 1, max: 8 });
+    expect(values).toEqual([8, 1, 4, 2]);
+  });
+
+  it('keeps negative fractional endpoints in a flat array', () => {
+    expect(getRange([-2.5, -0.5, -1.25])).toEqual({ min: -2.5, max: -0.5 });
+  });
+
+  it('keeps the domain of singleton and repeated flat values', () => {
+    expect(getRange([7])).toEqual({ min: 7, max: 7 });
+    expect(getRange([2, 2, 2])).toEqual({ min: 2, max: 2 });
+  });
+
+  it('filters flat NaNs without changing the caller array', () => {
+    const values = [NaN, 3, NaN, -2, 0];
+
+    expect(getRange(values)).toEqual({ min: -2, max: 3 });
+    expect(values).toEqual([NaN, 3, NaN, -2, 0]);
+  });
+});
