@@ -72,6 +72,37 @@ describe('is polygons intersect', () => {
     expect(isPolygonsIntersect(vertical, horizontal)).toBe(true);
   });
 
+  it('detects long, thin polygons crossing at a shallow angle', () => {
+    const horizontal = [
+      [-150, -1],
+      [150, -1],
+      [150, 1],
+      [-150, 1],
+    ];
+    const tilted = [
+      [-150, -4],
+      [150, 2],
+      [150, 4],
+      [-150, -2],
+    ];
+
+    expect(isPolygonsIntersect(horizontal, tilted)).toBe(true);
+    expect(isPolygonsIntersect(tilted, horizontal)).toBe(true);
+  });
+
+  it('rejects parallel segments with overlapping bounding boxes', () => {
+    const first = [
+      [0, 0],
+      [300, 6],
+    ];
+    const second = [
+      [0, 1],
+      [300, 7],
+    ];
+
+    expect(isPolygonsIntersect(first, second)).toBe(false);
+  });
+
   it('rejects disjoint bounding boxes in either argument order', () => {
     const far = [
       [30, 30],
