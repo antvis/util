@@ -42,10 +42,6 @@ function getPointAtArcSegmentLength(
     return { x: x1, y: y1 };
   }
 
-  if (rx === 0 || ry === 0) {
-    return segmentLineFactory(x1, y1, x, y, t).point;
-  }
-
   const dx = (x1 - x) / 2;
   const dy = (y1 - y) / 2;
 
@@ -138,6 +134,11 @@ export function segmentArcFactory(
   distance: number,
   options: Partial<PathLengthFactoryOptions>,
 ): LengthFactory {
+  // A zero-radius arc is a line. Its distance is in path units, not the sampling fraction t.
+  if (RX === 0 || RY === 0) {
+    return segmentLineFactory(X1, Y1, X2, Y2, distance);
+  }
+
   const { bbox = true, length = true, sampleSize = 30 } = options;
   const distanceIsNumber = typeof distance === 'number';
   let x = X1;

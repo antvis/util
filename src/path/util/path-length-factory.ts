@@ -49,7 +49,7 @@ export function pathLengthFactory(
       max = min;
       length = 0;
 
-      if (distanceIsNumber && distance < 0.001) {
+      if (distanceIsNumber && i === 0) {
         POINT = min;
       }
     } else if (pathCommand === 'L') {
@@ -97,7 +97,9 @@ export function pathLengthFactory(
       ({ length, min, max, point } = segmentLineFactory(data[0], data[1], data[2], data[3], (distance || 0) - LENGTH));
     }
 
-    if (distanceIsNumber && LENGTH < distance && LENGTH + length >= distance) {
+    // Each segment clamps to its endpoint. Keep that point until another
+    // segment adds length, so a move alone never changes the result.
+    if (distanceIsNumber && length > 0 && LENGTH < distance) {
       POINT = point;
     }
 
@@ -106,12 +108,6 @@ export function pathLengthFactory(
     LENGTH += length;
 
     [x, y] = pathCommand !== 'Z' ? seg.slice(-2) : [mx, my];
-  }
-
-  // native `getPointAtLength` behavior when the given distance
-  // is higher than total length
-  if (distanceIsNumber && distance >= LENGTH) {
-    POINT = { x, y };
   }
 
   return {
