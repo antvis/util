@@ -105,6 +105,14 @@ describe('curve conversion and geometry', () => {
     expect(getPointAtLength('M2 3 A0 2 0 0 1 3 3', 0.5)).toEqual({ x: 2.5, y: 3 });
   });
 
+  it.each(['0 2', '2 0'])('measures the full line for arc radii %s before the next subpath', (radii) => {
+    const arc = `M2 3 A${radii} 0 0 1 5 7`;
+    expect(getTotalLength(arc)).toBe(5);
+    expect(getPathBBox(arc)).toEqual(getPathBBox('M2 3 L5 7'));
+    expect(getPointAtLength(arc, 2.5)).toEqual({ x: 3.5, y: 5 });
+    expect(getPointAtLength(`${arc} M30 40 V50`, 6)).toEqual({ x: 30, y: 41 });
+  });
+
   it.each([0, 1])('measures a 270-degree arc and preserves its endpoint when sweep is %s', (sweep) => {
     const path = `M10 0 A10 10 0 1 ${sweep} 0 10`;
     const bbox = getPathBBox(path, { sampleSize: 60 });
