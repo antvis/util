@@ -116,6 +116,17 @@ describe('collection iteration', () => {
 });
 
 describe('getRange numeric domains', () => {
+  it('scans many short rows without losing endpoints or propagating NaN', () => {
+    const rows = Array.from({ length: 20_000 }, (_, i) => [NaN, -i, i + 1]);
+    expect(getRange(rows)).toEqual({ min: -19_999, max: 20_000 });
+  });
+
+  it('distinguishes infinite endpoints from an empty domain and preserves signed zero', () => {
+    expect(getRange([[], [Infinity]])).toEqual({ min: Infinity, max: Infinity });
+    expect(getRange([[-Infinity], [NaN]])).toEqual({ min: -Infinity, max: -Infinity });
+    expect(getRange([[0], [-0]])).toEqual({ min: -0, max: 0 });
+  });
+
   it('returns the domain of the documented multi-series dataset', () => {
     const data: number[][] = [
       [1.1, 2.2, 3.3],
