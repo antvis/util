@@ -259,6 +259,19 @@ describe('collection construction and mutation', () => {
     expect(uniq(null)).toEqual([]);
   });
 
+  it('removes the same original index only once', () => {
+    const letters = ['a', 'b', 'c', 'd'];
+    expect(pullAt(letters, [1, 1, 1])).toBe(letters);
+    expect(letters).toEqual(['a', 'c', 'd']);
+  });
+
+  it('uses original positions without reordering the supplied indexes', () => {
+    const indexes = [3, 1];
+    expect(pullAt(['a', 'b', 'c', 'd', 'e'], indexes)).toEqual(['a', 'c', 'e']);
+    expect(indexes).toEqual([3, 1]);
+    expect(pullAt([1, 2, 3], [-1, 2])).toEqual([1, 2]);
+  });
+
   it('removes values and indexes in place, while remove returns the matched values in source order', () => {
     const values = [1, 2, 3, 2, 4];
     const predicate = vi.fn((value: number) => value % 2 === 0);
