@@ -31,14 +31,13 @@ const isEqual = (value: any, other: any): boolean => {
     if (valueKeys.length !== otherKeys.length) {
       return false;
     }
-    let rst = true;
     for (let i = 0; i < valueKeys.length; i++) {
-      rst = isEqual(value[valueKeys[i]], other[valueKeys[i]]);
-      if (!rst) {
-        break;
+      const key = valueKeys[i];
+      if (!Object.prototype.propertyIsEnumerable.call(other, key) || !isEqual(value[key], other[key])) {
+        return false;
       }
     }
-    return rst;
+    return true;
   }
   return false;
 };
