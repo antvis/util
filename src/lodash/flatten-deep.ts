@@ -1,7 +1,7 @@
 import isArray from './is-array';
 
 /**
- * Flattens `array` a single level deep.
+ * Flattens all nested arrays in left-to-right order.
  *
  * @param {Array} arr The array to flatten.
  * @param {Array} result The array to return.
@@ -13,9 +13,22 @@ import isArray from './is-array';
 const flattenDeep = function (arr: any[], result: any[] = []): any[] {
   if (!isArray(arr)) {
     result.push(arr);
-  } else {
-    for (let i = 0; i < arr.length; i += 1) {
-      flattenDeep(arr[i], result);
+    return result;
+  }
+
+  const stack = [{ items: arr, index: 0 }];
+  while (stack.length) {
+    const frame = stack[stack.length - 1];
+    if (frame.index >= frame.items.length) {
+      stack.pop();
+      continue;
+    }
+    const item = frame.items[frame.index];
+    frame.index += 1;
+    if (isArray(item)) {
+      stack.push({ items: item, index: 0 });
+    } else {
+      result.push(item);
     }
   }
   return result;
