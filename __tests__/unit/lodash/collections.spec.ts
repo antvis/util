@@ -232,6 +232,16 @@ describe('collection selection and ordering', () => {
 });
 
 describe('collection construction and mutation', () => {
+  it('flattens deeply nested values into the supplied result without using the call stack', () => {
+    let nested: any[] = [1, [], 2];
+    for (let i = 0; i < 20000; i += 1) {
+      nested = [nested];
+    }
+    const result = [0];
+    expect(flattenDeep([nested, 3], result)).toBe(result);
+    expect(result).toEqual([0, 1, 2, 3]);
+  });
+
   it('flattens to the requested depth without modifying the source', () => {
     const source = [0, [1, [2]], 3];
     const result = ['prefix'];
