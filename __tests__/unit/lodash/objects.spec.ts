@@ -141,6 +141,9 @@ describe('comparison and emptiness', () => {
     ['arrays with different values', [1, 2], [1, 3], false],
     ['nested records', { a: [{ b: 1 }] }, { a: [{ b: 1 }] }, true],
     ['records with different key counts', { a: 1 }, { a: 1, b: 2 }, false],
+    ['different keys with undefined values', { x: undefined }, { y: undefined }, false],
+    ['inherited value in place of an own key', { x: 1 }, Object.assign(Object.create({ x: 1 }), { y: 2 }), false],
+    ['matching null-prototype record', { x: undefined }, Object.assign(Object.create(null), { x: undefined }), true],
     ['records with different values', { a: 1 }, { a: 2 }, false],
   ])('compares %s', (_name, value, other, expected) => {
     expect(isEqual(value, other)).toBe(expected);
