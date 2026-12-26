@@ -336,6 +336,7 @@ console.log(findIndex(numbers, n => n > 5));  // -1
 
 // 使用起始索引
 console.log(findIndex(numbers, n => n > 3, 4));  // 4
+console.log(findIndex(numbers, n => n > 3, -2));  // 3
 
 // 带索引的查找
 console.log(findIndex(numbers, (n, i) => i > 2 && n > 3));  // 3
@@ -371,7 +372,7 @@ console.log(findUserById(4));  // -1
 |---------|------|------|---------|----------|
 | arr | 数组 | T[] | - | 要搜索的数组 |
 | predicate | 判断函数 | (item: T, idx?: number) => boolean | - | 条件函数 |
-| fromIndex | 起始位置 | number | 0 | 开始搜索的位置 |
+| fromIndex | 起始位置 | number | 0 | 起始下标。小数向零取整，负数从数组末尾计算，越过开头时从 0 开始 |
 
 - 返回值
 
