@@ -173,6 +173,18 @@ describe('collection selection and ordering', () => {
     { id: 'third', category: 'a', score: 2 },
   ];
 
+  it('starts negative offsets at the corresponding row from the end', () => {
+    expect(findIndex(rows, (row) => row.category === 'a', -2)).toBe(2);
+    expect(findIndex(rows, (row) => row.category === 'a', -10)).toBe(0);
+    expect(findIndex([], () => true, -2)).toBe(-1);
+  });
+
+  it('only calls the predicate with integral array positions', () => {
+    expect(findIndex(rows, (_, i) => i === 1, 1.5)).toBe(1);
+    expect(findIndex(rows, (_, i) => i === 0, NaN)).toBe(0);
+    expect(findIndex(rows, () => true, -1.9)).toBe(2);
+  });
+
   it('finds the first matching value or index and respects the starting index', () => {
     expect(find(rows, { category: 'a' })).toBe(rows[0]);
     expect(find(rows, (row: (typeof rows)[number]) => row.score === 1)).toBe(rows[1]);
