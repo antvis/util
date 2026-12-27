@@ -2,7 +2,7 @@
  * k-v 存储
  */
 export default class<T> {
-  map: { [key: string]: T } = {};
+  map: { [key: string]: T } = Object.create(null);
 
   has(key: string): boolean {
     return this.map[key] !== undefined;
@@ -18,7 +18,7 @@ export default class<T> {
   }
 
   clear() {
-    this.map = {};
+    this.map = Object.create(null);
   }
 
   delete(key: string) {
