@@ -198,6 +198,22 @@ describe('collection selection and ordering', () => {
     expect(min(null)).toBeUndefined();
   });
 
+  it('sorts string iteratees like property keys and keeps ties stable', () => {
+    const first = { name: 'Zoe' };
+    const second = { name: 'Amy' };
+    const third = { name: 'Amy' };
+    const input = [first, second, third];
+    expect(sortBy(input, (row: typeof first) => row.name)).toBe(input);
+    expect(input[0]).toBe(second);
+    expect(input[1]).toBe(third);
+    expect(input[2]).toBe(first);
+  });
+
+  it('compares numeric-looking string keys consistently', () => {
+    const input = [{ id: '2' }, { id: '10' }];
+    expect(sortBy(input.slice(), (row: { id: string }) => row.id)).toEqual(sortBy(input.slice(), 'id'));
+  });
+
   it('sorts in place by a property, ordered properties, or a numeric iteratee', () => {
     const input = rows.slice();
     expect(sortBy(input, 'score')).toBe(input);
