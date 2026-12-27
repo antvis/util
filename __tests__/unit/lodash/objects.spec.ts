@@ -190,6 +190,24 @@ describe('comparison and emptiness', () => {
 });
 
 describe('Cache', () => {
+  it('treats object method names as ordinary cache keys', () => {
+    const cache = new Cache<number>();
+    for (const key of ['toString', 'valueOf', 'constructor']) {
+      expect(cache.has(key)).toBe(false);
+      expect(cache.get(key, 7)).toBe(7);
+      cache.set(key, 0);
+      expect(cache.get(key, 7)).toBe(0);
+      expect(cache.size()).toBe(1);
+      cache.delete(key);
+      expect(cache.has(key)).toBe(false);
+      expect(cache.size()).toBe(0);
+    }
+
+    cache.set('toString', 1);
+    cache.clear();
+    expect(cache.get('toString', 7)).toBe(7);
+  });
+
   it('supports overwrite, lookup defaults, deletion, and reuse after clearing', () => {
     const cache = new Cache<number>();
 
