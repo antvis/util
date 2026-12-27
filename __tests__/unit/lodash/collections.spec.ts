@@ -259,6 +259,31 @@ describe('collection construction and mutation', () => {
     expect(uniq(null)).toEqual([]);
   });
 
+  it('compacts repeated pull matches without losing holes or changing equality', () => {
+    const keep = { value: 1 };
+    const remove = { value: 1 };
+    const values = new Array(8);
+    values[0] = remove;
+    values[2] = keep;
+    values[3] = undefined;
+    values[4] = NaN;
+    values[5] = -0;
+    values[7] = remove;
+
+    expect(pull(values, remove, undefined, NaN, 0, remove)).toBe(values);
+    expect(values).toHaveLength(4);
+    expect(0 in values).toBe(false);
+    expect(values[1]).toBe(keep);
+    expect(values[2]).toBeNaN();
+    expect(3 in values).toBe(false);
+  });
+
+  it('removes dense runs of matches while keeping the original order', () => {
+    const values = Array.from({ length: 10000 }, (_, i) => i % 10);
+    pull(values, 1, 2, 3, 4, 5, 6, 7, 8);
+    expect(values).toEqual(Array.from({ length: 2000 }, (_, i) => (i % 2 ? 9 : 0)));
+  });
+
   it('removes values and indexes in place, while remove returns the matched values in source order', () => {
     const values = [1, 2, 3, 2, 4];
     const predicate = vi.fn((value: number) => value % 2 === 0);

@@ -1,15 +1,22 @@
-const arrPrototype = Array.prototype;
-const splice = arrPrototype.splice;
-const indexOf = arrPrototype.indexOf;
-
 const pull = function <T>(arr: T[], ...values: any[]): T[] {
-  for (let i = 0; i < values.length; i++) {
-    const value = values[i];
-    let fromIndex = -1;
-    while ((fromIndex = indexOf.call(arr, value)) > -1) {
-      splice.call(arr, fromIndex, 1);
+  if (!values.length) return arr;
+
+  const excluded = new Set(values);
+  // Match indexOf: NaN is never equal to itself, and holes are skipped.
+  excluded.delete(NaN);
+
+  let write = 0;
+  for (let read = 0; read < arr.length; read++) {
+    if (!(read in arr)) {
+      if (write !== read) delete arr[write];
+    } else {
+      const item = arr[read];
+      if (excluded.has(item)) continue;
+      if (write !== read) arr[write] = item;
     }
+    write++;
   }
+  if (write !== arr.length) arr.length = write;
   return arr;
 };
 
