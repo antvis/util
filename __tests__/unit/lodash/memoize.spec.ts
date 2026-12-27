@@ -45,6 +45,19 @@ describe('memoize', () => {
     expect(compute).toHaveBeenCalledTimes(4);
   });
 
+  it('keeps the final result of a recursive call local to its wrapper', () => {
+    const render = vi.fn((key: string, wrap: boolean): string => {
+      return wrap ? `[${wrapped(key, false)}]` : key;
+    });
+    const wrapped = memoize(render);
+    const plain = memoize(render);
+
+    expect(wrapped('a', true)).toBe('[a]');
+    expect(wrapped('a', true)).toBe('[a]');
+    expect(plain('a', false)).toBe('a');
+    expect(render).toHaveBeenCalledTimes(3);
+  });
+
   it('memoize with maxSize', () => {
     const fn = vi.fn((a: number, b: number) => a + b);
     const memoizedFn = memoize(fn, undefined, 1);
